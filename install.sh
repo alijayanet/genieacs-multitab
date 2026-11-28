@@ -417,6 +417,7 @@ upgrade_existing_server() {
     cp -f "${FILES_DIR}/public/donasi.html" "${g_dir}/public/donasi.html"
     cp -f "${FILES_DIR}/public/voice.html" "${g_dir}/public/voice.html"
     chmod 644 "${g_dir}/public/"*
+    chown -R genieacs:genieacs "${g_dir}/public" 2>/dev/null || true
 
     # 4. Patch bin/genieacs-ui
     log_info "Memodifikasi bin/genieacs-ui untuk mengaktifkan router port 3000..."
@@ -480,10 +481,12 @@ upgrade_existing_server() {
         chmod -R 775 /opt/genieacs-multitab 2>/dev/null || true
     fi
 
-    # 10. Restart UI service
-    log_info "Merestart layanan genieacs-ui..."
-    systemctl restart genieacs-ui
-    sleep 2
+    # 10. Restart UI service (skip jika dipanggil dari Web UI updater yang menjadwalkan restart asinkron)
+    if [[ "${SKIP_UI_RESTART:-0}" != "1" ]]; then
+        log_info "Merestart layanan genieacs-ui..."
+        systemctl restart genieacs-ui
+        sleep 2
+    fi
 
     # 11. Healthcheck Verifikasi
     log_info "Melakukan verifikasi status layanan..."

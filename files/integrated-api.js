@@ -1298,7 +1298,7 @@ router.post(['/api/system/update_apply', '/bot-proxy/api/system/update_apply'], 
     log('📦 [2/4] Menerapkan skrip upgrade instalasi otomatis...');
     const installScript = path.join(repoDir, 'install.sh');
     if (fs.existsSync(installScript)) {
-      execSync(`chmod +x "${installScript}" && bash "${installScript}" --upgrade`, { timeout: 120000 });
+      execSync(`SKIP_UI_RESTART=1 bash "${installScript}" --upgrade`, { timeout: 120000 });
       log('✅ All-in-One modul berhasil diperbarui.');
     }
 

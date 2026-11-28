@@ -74,6 +74,7 @@ if [ -n "$G_DIR" ] && [ -d "$G_DIR" ]; then
     if [ -d "${FILES_DIR}/public" ]; then
         mkdir -p "${G_DIR}/public"
         cp -rf "${FILES_DIR}/public/"* "${G_DIR}/public/" 2>/dev/null || true
+        chown -R genieacs:genieacs "${G_DIR}/public" 2>/dev/null || true
     fi
     # Pastikan patch router aktif jika belum di-patch
     [ -f "${FILES_DIR}/patch-ui.js" ] && node "${FILES_DIR}/patch-ui.js" "${G_DIR}" 2>/dev/null || true
