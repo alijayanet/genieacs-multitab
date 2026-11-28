@@ -555,6 +555,12 @@ return[summaryBar,p(Qe,u),p("loading",{queries:[a,l]},p(Fe,g))]}});var Fs={};nt(
   };
 
   function injectFooter(){
+    if(!document.getElementById('ag-footer-layout-fix')){
+      var st=document.createElement('style');
+      st.id='ag-footer-layout-fix';
+      st.textContent='html,body,body.theme-default,body.theme-dark,.app-layout,#main-shell,#content-wrapper{height:auto!important;min-height:100vh!important}#content-wrapper{overflow-y:visible!important;display:flex!important;flex-direction:column!important}#content:not(.page-bot):not(.page-peta):not(.page-voice):not(.page-donasi){flex:1 0 auto!important;height:auto!important}div.tab{display:block!important;width:100%!important}#content-wrapper>.agy-footer{position:static!important;clear:both!important;width:100%!important;flex-shrink:0!important;margin-top:24px!important}';
+      document.head.appendChild(st);
+    }
     var wrapper=document.getElementById('content-wrapper')||document.querySelector('.content-area,main,.main-content,#content');
     if(!wrapper)return;
     var existing=document.querySelector('.agy-footer');
