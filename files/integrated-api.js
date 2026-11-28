@@ -2132,6 +2132,52 @@ async function handleAgentCommand(reqBody) {
   };
 }
 
+// POST /api/upload-logo
+router.post(['/api/upload-logo', '/bot-proxy/api/upload-logo'], async ctx => {
+  const req = ctx.request.body || {};
+  const pubDir = path.join(__dirname, 'public');
+  const metaPath = path.join(pubDir, 'custom-logo.json');
+  const removeOldLogos = () => {
+    try {
+      for (const f of fs.readdirSync(pubDir)) {
+        if (f.startsWith('custom-logo.')) {
+          try { fs.unlinkSync(path.join(pubDir, f)); } catch (e) {}
+        }
+      }
+    } catch (e) {}
+  };
+  if (req.reset) {
+    removeOldLogos();
+    ctx.body = { ok: true, url: '' };
+    return;
+  }
+  const dataUrl = String(req.dataUrl || '');
+  const m = dataUrl.match(/^data:image\/(png|jpeg|jpg|webp|svg\+xml);base64,([\s\S]+)$/);
+  if (!m) {
+    ctx.body = { ok: false, error: 'Format gambar harus PNG, JPG, WEBP, atau SVG.' };
+    return;
+  }
+  const extMap = { png: 'png', jpeg: 'jpg', jpg: 'jpg', webp: 'webp', 'svg+xml': 'svg' };
+  const ext = extMap[m[1]] || 'png';
+  let rawBuf;
+  try {
+    rawBuf = Buffer.from(m[2], 'base64');
+  } catch (e) {
+    ctx.body = { ok: false, error: 'Data base64 gambar tidak valid.' };
+    return;
+  }
+  if (!rawBuf.length || rawBuf.length > 2 * 1024 * 1024) {
+    ctx.body = { ok: false, error: 'Ukuran logo maksimal 2 MB.' };
+    return;
+  }
+  removeOldLogos();
+  const fname = `custom-logo.${ext}`;
+  fs.writeFileSync(path.join(pubDir, fname), rawBuf);
+  const logoUrl = `/${fname}?v=${Math.floor(Date.now() / 1000)}`;
+  fs.writeFileSync(metaPath, JSON.stringify({ url: logoUrl }), 'utf8');
+  ctx.body = { ok: true, url: logoUrl };
+});
+
 // POST /api/agent_command
 router.post(['/api/agent_command', '/bot-proxy/api/agent_command'], async ctx => {
   const reqBody = ctx.request.body || {};

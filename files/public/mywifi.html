@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Portal Mandiri WiFi - Layanan Pelanggan</title>
+  <link id="portalFavicon" rel="icon" type="image/png" href="/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -28,7 +29,7 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
       -webkit-tap-highlight-color: transparent;
     }
     body {
@@ -405,14 +406,76 @@
       color: white;
       background: var(--primary-btn);
     }
+
+    /* === PORTAL DUAL MODE + LOGO ENHANCEMENT === */
+    body.theme-light {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --card-inner: #f8fafc;
+      --border: #cbd5e1;
+      --primary: #0284c7;
+      --primary-btn: #0284c7;
+      --primary-hover: #0369a1;
+      --accent: #059669;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --glow: rgba(2, 132, 199, 0.18);
+      background: radial-gradient(circle at 50% 0%, #e0f2fe 0%, #f1f5f9 65%, #e2e8f0 100%) !important;
+    }
+    body.theme-light .brand-title { color: #0f172a !important; }
+    body.theme-light .form-control { color: #0f172a !important; background: #f8fafc !important; }
+    body.theme-light .card { box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08) !important; }
+    body.theme-light .info-row { background: #f1f5f9 !important; }
+    body.theme-light .btn-secondary { background: #e2e8f0 !important; color: #0f172a !important; border-color: #cbd5e1 !important; }
+    .portal-topbar {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 4px;
+    }
+    .theme-toggle-pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .theme-toggle-pill:hover {
+      border-color: var(--primary);
+    }
+    .brand-title { color: var(--text) !important; }
+    .form-control { color: var(--text) !important; }
+    #inputPass { padding-right: 44px !important; }
+    .logo-badge.has-custom-logo {
+      width: auto !important;
+      height: auto !important;
+      min-width: 64px;
+      padding: 8px 14px;
+      border-radius: 14px !important;
+    }
+    .logo-badge img {
+      max-height: 44px;
+      max-width: 180px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
   </style>
 </head>
 <body>
 
+  <div class="portal-topbar">
+    <button type="button" id="btnPortalTheme" class="theme-toggle-pill">🌙 Dark</button>
+  </div>
   <div class="container">
     <!-- Brand Header matching GenieACS -->
     <div class="brand-header">
-      <div class="logo-badge">📶</div>
+      <div class="logo-badge has-custom-logo"><img id="portalLogoImg" src="/logo.svg" alt="Logo"></div>
       <h1 class="brand-title" id="brandTitle">Portal Mandiri WiFi</h1>
       <p class="brand-subtitle" id="brandSubtitle">Layanan Mandiri Pelanggan Internet</p>
     </div>
@@ -482,7 +545,7 @@
         <div style="display: flex; justify-content: space-between; align-items: center;">
           <div>
             <div style="font-size: 0.76rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase;">Pelanggan Terhubung</div>
-            <div style="font-size: 1.15rem; font-weight: 800; color: white;" id="dashCustName">Nama Pelanggan</div>
+            <div style="font-size: 1.15rem; font-weight: 800; color: var(--text);" id="dashCustName" style="font-size: 1.15rem; font-weight: 800; color: var(--text);">Nama Pelanggan</div>
             <div style="font-size: 0.8rem; color: #38bdf8; font-weight: 500;" id="dashPppoeUser">user@alijaya</div>
           </div>
           <button id="btnLogout" class="btn btn-secondary" style="width: auto; padding: 8px 12px; font-size: 0.8rem;">
@@ -949,7 +1012,10 @@
         document.getElementById('footerBrand').textContent = data.brand_name;
       }
       if (data.brand_phone) {
-        btnChatCs.href = `https://wa.me/${data.brand_phone.replace(/\D/g, '')}?text=Halo%20CS%20${encodeURIComponent(data.brand_name || 'WiFi')},%20saya%20pelanggan%20${encodeURIComponent(data.customer_name || data.pppoe_user)}%20ingin%20bertanya%20seputar%20layanan.`;
+        let waNum = String(data.brand_phone || '').replace(/\D/g, '');
+        if (waNum.startsWith('0')) waNum = '62' + waNum.slice(1);
+        else if (waNum.startsWith('8')) waNum = '62' + waNum;
+        btnChatCs.href = `https://wa.me/${waNum}?text=Halo%20CS%20${encodeURIComponent(data.brand_name || 'WiFi')},%20saya%20pelanggan%20${encodeURIComponent(data.customer_name || data.pppoe_user)}%20ingin%20bertanya%20seputar%20layanan.`;
       }
 
       dashCustName.textContent = data.customer_name || 'Pelanggan Setia';
@@ -1126,6 +1192,45 @@
     if (localStorage.getItem('mywifi_token')) {
       loadDashboard();
     }
+  </script>
+
+  <script>
+    (function() {
+      var btn = document.getElementById('btnPortalTheme');
+      function applyTheme(t) {
+        if (t === 'light') {
+          document.body.classList.add('theme-light');
+          if (btn) btn.textContent = '☀️ Light';
+        } else {
+          document.body.classList.remove('theme-light');
+          if (btn) btn.textContent = '🌙 Dark';
+        }
+      }
+      var saved = 'dark';
+      try { saved = localStorage.getItem('mywifi_theme') || 'dark'; } catch (e) {}
+      applyTheme(saved);
+      if (btn) {
+        btn.addEventListener('click', function() {
+          var next = document.body.classList.contains('theme-light') ? 'dark' : 'light';
+          try { localStorage.setItem('mywifi_theme', next); } catch (e) {}
+          applyTheme(next);
+        });
+      }
+      // Sync logo & favicon with admin sidebar logo (/custom-logo.json -> fallback /logo.svg)
+      fetch('/custom-logo.json?t=' + Date.now(), { cache: 'no-store' })
+        .then(function(r) { return r.ok ? r.json() : null; })
+        .then(function(d) {
+          var img = document.getElementById('portalLogoImg');
+          var fav = document.getElementById('portalFavicon');
+          if (d && d.url) {
+            if (img) img.src = d.url;
+            if (fav) fav.href = d.url;
+          } else {
+            if (img) img.src = '/logo.svg';
+            if (fav) fav.href = '/favicon.png';
+          }
+        }).catch(function() {});
+    })();
   </script>
 </body>
 </html>
