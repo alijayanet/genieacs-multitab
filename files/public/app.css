@@ -5765,3 +5765,22 @@ body.theme-dark .upd-badge.has-new { color: #60a5fa; }
   white-space: pre-wrap;
   margin: 0 0 12px 0;
 }
+
+
+/* === FIX BODY/WRAPPER HEIGHT SO FOOTER ALWAYS SITS AT TRUE BOTTOM === */
+html, body, body.theme-default, body.theme-dark {
+  height: auto !important;
+  min-height: 100vh !important;
+}
+.app-layout {
+  height: auto !important;
+  min-height: 100vh !important;
+}
+#main-shell {
+  height: auto !important;
+  min-height: 100vh !important;
+}
+#content-wrapper {
+  height: auto !important;
+  overflow-y: visible !important;
+}
