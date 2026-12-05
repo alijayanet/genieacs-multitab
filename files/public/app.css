@@ -5934,3 +5934,40 @@ span.parameter-value > button {
   flex-shrink: 0 !important;
   order: -1;
 }
+
+
+/* === ALL PARAMETERS CARD: HORIZONTAL + VERTICAL SCROLL & RESPONSIVE === */
+.all-parameters {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+.all-parameters > input[type="text"] {
+  width: 100% !important;
+  max-width: 360px !important;
+  margin-bottom: 8px !important;
+}
+.all-parameters > .parameter-list {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 360px !important;
+  overflow-x: auto !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--border-soft) !important;
+  border-radius: 8px !important;
+  margin-top: 6px !important;
+}
+.all-parameters > .parameter-list > table {
+  width: max-content !important;
+  min-width: 100% !important;
+  table-layout: auto !important;
+}
+.all-parameters > .parameter-list > table > tbody > tr > td {
+  overflow: visible !important;
+  white-space: nowrap !important;
+  padding: 5px 10px !important;
+}
+.all-parameters > .parameter-list > table > tbody > tr > td.left > * {
+  max-width: none !important;
+}
