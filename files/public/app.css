@@ -6129,3 +6129,42 @@ body.sidebar-collapsed #main-shell {
   border-radius: 8px !important;
   box-shadow: none !important;
 }
+
+
+/* === DESKTOP PC HORIZONTAL SCROLL FIX FOR .ag-table-scroll === */
+#content.page-devices .ag-table-scroll {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  overflow-x: auto !important;
+  overflow-y: visible !important;
+  scrollbar-width: auto !important;
+  scrollbar-color: #64748b rgba(148, 163, 184, 0.14) !important;
+}
+#content.page-devices .ag-table-scroll > table.table,
+#content.page-devices .ag-table-scroll > table.parameter-list {
+  display: table !important;
+  width: max-content !important;
+  min-width: 100% !important;
+  max-width: none !important;
+  table-layout: auto !important;
+}
+#content.page-devices .ag-table-scroll > table.table th,
+#content.page-devices .ag-table-scroll > table.table td {
+  white-space: nowrap !important;
+}
+#content.page-devices .ag-table-scroll::-webkit-scrollbar {
+  height: 10px !important;
+}
+#content.page-devices .ag-table-scroll::-webkit-scrollbar-track {
+  background: rgba(148, 163, 184, 0.12) !important;
+  border-radius: 999px !important;
+}
+#content.page-devices .ag-table-scroll::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.65) !important;
+  border-radius: 999px !important;
+}
+#content.page-devices .ag-table-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.9) !important;
+}
