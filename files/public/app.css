@@ -6086,3 +6086,46 @@ body.sidebar-collapsed #main-shell {
     margin-left: 0 !important;
   }
 }
+
+
+/* === NATIVE SCROLLABLE TABLE WRAPPER (.ag-table-scroll) === */
+.ag-table-scroll {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  overflow-x: auto !important;
+  overflow-y: visible !important;
+  -webkit-overflow-scrolling: touch !important;
+  background: var(--bg-surface) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: 12px !important;
+  box-shadow: var(--shadow-sm) !important;
+  box-sizing: border-box !important;
+}
+.ag-table-scroll > table,
+#content.page-devices div.tab > div.tab_content .ag-table-scroll > table {
+  display: table !important;
+  width: 100% !important;
+  min-width: max-content !important;
+  max-width: none !important;
+  margin: 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+.ag-table-scroll > table > thead,
+.ag-table-scroll > table > tbody,
+.ag-table-scroll > table > tfoot {
+  width: auto !important;
+  min-width: 0 !important;
+}
+.ag-table-scroll > table th,
+.ag-table-scroll > table.table td {
+  white-space: nowrap !important;
+}
+/* Remove double border when .ag-table-scroll is inside a container card div */
+#content.page-devices div.tab > div.tab_content > div .ag-table-scroll {
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
