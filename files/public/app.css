@@ -5971,3 +5971,70 @@ span.parameter-value > button {
 .all-parameters > .parameter-list > table > tbody > tr > td.left > * {
   max-width: none !important;
 }
+
+
+/* === DETAIL DEVICE ALL TABS: HORIZONTAL SCROLL ON EVERY CARD & TABLE === */
+#content.page-devices {
+  max-width: 100% !important;
+  min-width: 0 !important;
+  overflow-x: hidden !important;
+}
+#content.page-devices div.tab,
+#content.page-devices div.tab > div.tab_content {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+#content.page-devices div.tab > div.tab_content > div {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  box-sizing: border-box !important;
+}
+#content.page-devices div.tab > div.tab_content > table,
+#content.page-devices div.tab > div.tab_content > div > table:not(.ci-table),
+#content.page-devices div.tab > div.tab_content > .loading > table {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  box-sizing: border-box !important;
+}
+#content.page-devices div.tab > div.tab_content > table > thead,
+#content.page-devices div.tab > div.tab_content > table > tbody,
+#content.page-devices div.tab > div.tab_content > table > tfoot,
+#content.page-devices div.tab > div.tab_content > div > table:not(.ci-table) > thead,
+#content.page-devices div.tab > div.tab_content > div > table:not(.ci-table) > tbody,
+#content.page-devices div.tab > div.tab_content > div > table:not(.ci-table) > tfoot {
+  width: max-content;
+  min-width: 100%;
+}
+#content.page-devices div.tab > div.tab_content table th {
+  white-space: nowrap !important;
+}
+#content.page-devices div.tab > div.tab_content table.table td {
+  white-space: nowrap !important;
+}
+/* Keep All Parameters inner table as real table inside its scrollable .parameter-list */
+#content.page-devices .all-parameters > .parameter-list > table {
+  display: table !important;
+  width: max-content !important;
+  min-width: 100% !important;
+  overflow-x: visible !important;
+}
+/* Visible styled thin scrollbar for horizontal tables */
+#content.page-devices ::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+#content.page-devices ::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.45);
+  border-radius: 999px;
+}
+#content.page-devices ::-webkit-scrollbar-track {
+  background: transparent;
+}
