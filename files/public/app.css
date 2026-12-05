@@ -5896,3 +5896,41 @@ html, body, body.theme-default, body.theme-dark {
     max-width: 100% !important;
   }
 }
+
+
+/* === TAB CONTENT CONTAINER CARDS (USER, WAN, LAN, WLAN) === */
+#content.page-devices div.tab > div.tab_content > div:not(.customer-info):not(.tags):not(.ping):not(.actions-bar):not(.table-wrapper) {
+  background: var(--bg-surface) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: 12px !important;
+  padding: 14px 16px !important;
+  margin: 0 !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+#content.page-devices div.tab > div.tab_content > div > h3 {
+  margin: 0 0 10px 0 !important;
+  padding-bottom: 8px !important;
+  border-bottom: 1px solid var(--border-soft) !important;
+  font-size: 14.5px !important;
+  font-weight: 700 !important;
+  color: var(--text-primary) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  flex-wrap: wrap !important;
+}
+
+
+/* === ALIGN EDIT PENCIL ICON ON LEFT SIDE OF PARAMETER VALUES === */
+span.parameter-value {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  vertical-align: middle;
+}
+span.parameter-value > button {
+  margin: 0 !important;
+  flex-shrink: 0 !important;
+  order: -1;
+}
